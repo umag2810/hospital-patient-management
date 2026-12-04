@@ -1,6 +1,6 @@
 
 package com.hospital.controller;
-
+import org.springframework.transaction.annotation.Transactional;
 import com.hospital.model.Patient;
 import com.hospital.repository.PatientRepository;
 
@@ -72,18 +72,40 @@ public class PatientController {
     }
 
     @PostMapping("/patients/save")
+    @Transactional
     public String savePatient(
-            @Valid @ModelAttribute("patient") Patient patient,
-            BindingResult result) {
+        @Valid @ModelAttribute("patient") Patient patient,
+        BindingResult result) {
 
-        if (result.hasErrors()) {
-            return "patient-form";
-        }
-
-        repository.save(patient);
-
-        return "redirect:/patients";
+    if (result.hasErrors()) {
+        return "patient-form";
     }
+
+    if (patient.getId() == null) {
+
+        repository.saveAndFlush(patient);
+
+        String code = String.format(
+            "R%03d", patient.getId()
+        );
+
+        patient.setPatientCode(code);
+
+    } else {
+
+        Patient existing = repository.findById(patient.getId())
+            .orElseThrow(() ->
+                new IllegalArgumentException("Patient not found")
+            );
+
+        patient.setPatientCode(existing.getPatientCode());
+    }
+
+    repository.save(patient);
+
+    return "redirect:/patients";
+}
+   
 
     @GetMapping("/patients/{id}/edit")
     public String editPatient(
