@@ -1,0 +1,20 @@
+# Hospital Patient Management System
+
+A Java Spring Boot web application for managing hospital patients.
+
+## Features
+- Admin Login
+- Staff Login
+- Patient Registration
+- View Patient Details
+- Update Patient Details
+- Search Patients
+- Delete Patient Records
+
+## Technologies
+- Java 21
+- Spring Boot
+- Spring Security
+- Thymeleaf
+- H2 Database
+- Maven
