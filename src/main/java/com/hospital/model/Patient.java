@@ -16,6 +16,9 @@ public class Patient {
     @Column(unique = true, nullable = false, length = 20)
 private String patientCode;
 
+    @Column(unique = true, length = 20)
+private String patientCode;
+    
     @NotBlank(message = "Patient name is required")
     private String name;
 
