@@ -13,6 +13,9 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true, nullable = false, length = 20)
+private String patientCode;
+
     @NotBlank(message = "Patient name is required")
     private String name;
 
@@ -98,4 +101,11 @@ public class Patient {
     public void setAdmissionDate(LocalDate admissionDate) {
         this.admissionDate = admissionDate;
     }
+    public String getPatientCode() {
+    return patientCode;
+}
+
+public void setPatientCode(String patientCode) {
+    this.patientCode = patientCode;
+}
 }
